@@ -112,10 +112,12 @@ def train(c, data, device, folder, stop_after, checkpoint_dir):
             for noise in [.1, .3]:
                 row[f"noise_{noise}"] = evaluate(model, te, test, device, seed+30000, noise=noise)
         history.append(row)
-        temp = ckpt.with_suffix(".tmp")
-        torch.save(dict(config=c, machine=machine, model=model.state_dict(), optimizer=opt.state_dict(),
-                        history=history), temp)
-        temp.replace(ckpt)
+        interval = 5 if c["stage"] == "published_horizon" else 1
+        if (epoch + 1) % interval == 0 or stop_after == epoch + 1:
+            temp = ckpt.with_suffix(".tmp")
+            torch.save(dict(config=c, machine=machine, model=model.state_dict(), optimizer=opt.state_dict(),
+                            history=history), temp)
+            temp.replace(ckpt)
         print(json.dumps(row), flush=True)
         if stop_after == epoch+1 and epoch+1 < c["epochs"]:
             return

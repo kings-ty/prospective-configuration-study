@@ -38,7 +38,7 @@ python -m pcstudy.run sensitivity --seed-index 0 --device cuda
 python -m pcstudy.summarize
 ```
 
-The loader verifies the canonical archive MD5 before reading the named batches. Data are stored as uint8 arrays. For a new installation, create the data and checkpoint directories on shared storage with sufficient space. A completed trial writes JSON and releases its intermediate checkpoint. Epoch-boundary checkpoints are written by atomic rename, hold the Adam state and metrics, and resume on a repeated command. The epoch seed determines all permutations. A per-trial lock serializes duplicate invocations. A preemption may repeat the interrupted epoch. Run different protocols in separate output directories or checkouts.
+The loader verifies the canonical archive MD5 before reading the named batches. Data are stored as uint8 arrays. For a new installation, create the data and checkpoint directories on shared storage with sufficient space. A completed trial writes JSON and releases its intermediate checkpoint. Epoch-boundary checkpoints are written by atomic rename, hold the Adam state and metrics, and resume on a repeated command. The full 80-epoch profile checkpoints every fifth epoch to limit shared-filesystem I/O. Short profiles checkpoint every epoch. The epoch seed determines all permutations. A per-trial lock serializes duplicate invocations. A preemption may repeat work since the last checkpoint. Run different protocols in separate output directories or checkouts.
 
 ## Cluster execution
 

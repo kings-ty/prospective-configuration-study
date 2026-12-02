@@ -64,11 +64,11 @@ def measurements(data, histories):
     return "\n".join(lines) + "\n"
 
 
-def update_report(data, histories):
+def update_report(data, histories, reference_table=""):
     marker = "<!-- generated CIFAR results -->"
     path = Path("REPORT.md")
     original = path.read_text().split(marker)[0].rstrip()
     if data:
         tmp = path.with_suffix(".tmp")
-        tmp.write_text(original+"\n\n"+marker+"\n"+measurements(data,histories))
+        tmp.write_text(original+"\n\n"+marker+"\n"+reference_table+measurements(data,histories))
         tmp.replace(path)

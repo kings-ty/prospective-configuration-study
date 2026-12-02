@@ -8,6 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from .reporting import update_report
+from .reproduction import compare_reference
 
 ROOT = Path("results")
 STAGES = ["cpu_pilot", "baseline", "sensitivity", "fraction", "adaptation", "published_horizon"]
@@ -123,7 +124,8 @@ def summarize():
         ax.legend()
         fig.savefig(ROOT/"adaptation-curve.png",dpi=160)
         plt.close(fig)
-    update_report(data, histories)
+    reference_table = compare_reference(ROOT)
+    update_report(data, histories, reference_table)
     (ROOT/"verification.json").write_text(json.dumps(dict(trajectory_max_abs_error=errors,
                                                           completed_trials=len(data)),indent=2)+"\n")
 

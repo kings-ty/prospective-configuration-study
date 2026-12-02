@@ -1,0 +1,33 @@
+{
+  "config": {
+    "stage": "baseline",
+    "rule": "pc",
+    "steps": 16,
+    "seed": 2283198659,
+    "per_class": 4999,
+    "epochs": 1,
+    "test_per_class": 999,
+    "paper": true,
+    "shift_after": null,
+    "batch": 200,
+    "lr": 0.0001,
+    "decay": 0.01
+  },
+  "device": "NVIDIA H200",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "python": "3.12.16",
+  "host": "arc-hpc-comp244.create.kcl.ac.uk",
+  "job": "39001559",
+  "history": [
+    {
+      "epoch": 1,
+      "train_s": 10.528701944975182,
+      "examples": 49800,
+      "updates": 3984,
+      "peak_mib": 221.12060546875,
+      "test_examples": 9800,
+      "clean": 0.5118367346938776
+    }
+  ]
+}

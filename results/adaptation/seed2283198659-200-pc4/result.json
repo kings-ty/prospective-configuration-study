@@ -1,0 +1,84 @@
+{
+  "config": {
+    "stage": "adaptation",
+    "rule": "pc",
+    "steps": 4,
+    "seed": 2283198659,
+    "per_class": 200,
+    "epochs": 6,
+    "test_per_class": 200,
+    "paper": false,
+    "shift_after": 3,
+    "batch": 200,
+    "lr": 0.0001,
+    "decay": 0.01
+  },
+  "device": "NVIDIA H200",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "python": "3.12.16",
+  "host": "arc-hpc-comp244.create.kcl.ac.uk",
+  "job": "39001559",
+  "history": [
+    {
+      "epoch": 1,
+      "train_s": 0.11813392397016287,
+      "examples": 2000,
+      "updates": 40,
+      "peak_mib": 221.12060546875,
+      "test_examples": 2000,
+      "clean": 0.2745,
+      "shifted": 0.1885
+    },
+    {
+      "epoch": 2,
+      "train_s": 0.1173990840325132,
+      "examples": 2000,
+      "updates": 40,
+      "peak_mib": 221.12060546875,
+      "test_examples": 2000,
+      "clean": 0.3235,
+      "shifted": 0.193
+    },
+    {
+      "epoch": 3,
+      "train_s": 0.12163804599549621,
+      "examples": 2000,
+      "updates": 40,
+      "peak_mib": 221.12060546875,
+      "test_examples": 2000,
+      "clean": 0.3865,
+      "shifted": 0.2015
+    },
+    {
+      "epoch": 4,
+      "train_s": 0.12189884495455772,
+      "examples": 2000,
+      "updates": 40,
+      "peak_mib": 221.12060546875,
+      "test_examples": 2000,
+      "clean": 0.321,
+      "shifted": 0.3345
+    },
+    {
+      "epoch": 5,
+      "train_s": 0.18789652094710618,
+      "examples": 2000,
+      "updates": 40,
+      "peak_mib": 221.12060546875,
+      "test_examples": 2000,
+      "clean": 0.2925,
+      "shifted": 0.3775
+    },
+    {
+      "epoch": 6,
+      "train_s": 0.18282142002135515,
+      "examples": 2000,
+      "updates": 40,
+      "peak_mib": 221.12060546875,
+      "test_examples": 2000,
+      "clean": 0.2815,
+      "shifted": 0.393
+    }
+  ]
+}

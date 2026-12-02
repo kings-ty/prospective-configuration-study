@@ -32,9 +32,17 @@ At learning rate 0.0001 the **authors’** mean minimum test errors were 31.19% 
 
 With 200 balanced training images and two epochs, PC accuracy increased from 9.73% at T = 1 to 23.47% at T = 4 and 28.13% at T = 16 (three seeds, 500 test images per seed). Mean training time rose from 1.33 s to 6.49 s and 25.93 s respectively. Conventional BP reached 14.20% in 1.93 s. T changes the number of Adam updates as well as inference depth. Fixed run order and process warm-up can affect short timings. The larger sensitivity profile includes repeated-update BP controls.
 
+## What the independent GPU experiments showed
+
+All four short profiles finished on the same H200 across the same three seeds. With 2,000 training examples, increasing PC from 4 to 16 inner steps raised mean final accuracy from 38.62% to 40.42%, while mean training time increased from 0.48 s to 1.78 s. Repeated-update BP attained 41.47% and 43.67% at the same respective update counts. At T = 16, PC used 221.12 MiB of peak allocated GPU memory versus 182.84 MiB for BP. Some first trials include CUDA initialization overhead, particularly BP T = 1. Small differences in wall time should be interpreted in light of that variability.
+
+After one epoch, four-step PC led conventional BP by 5.41 percentage points with 10% of CIFAR-10 and by 3.64 points with 50%. At 100% it trailed by 0.98 points. PC received four optimizer updates per batch in these comparisons. With strong Gaussian noise (σ = 0.3), the 16-step models reached 19.22% for PC and 21.38% for BP. Accuracy drops from clean inputs were similar (21.20 and 22.28 points). The near-chance one-step PC model had little accuracy left to lose.
+
+Both methods adapted to the red/blue swap. From immediately before the switch to the end of training, swapped-domain accuracy increased by 18.72 points for PC and 18.33 for BP. PC started higher on the shifted domain and ended higher. Its clean-domain accuracy also fell more, by 11.30 points versus 7.75. The measured gains provide little separation in adaptation speed under this schedule. [Adaptation by epoch](results/adaptation-curve.png)
+
 ## Interpretation limits and future experiments
 
-The sensitivity study varies both the time allowed for inference and the number of weight updates. BP controls at matching T help identify the value of repeated minibatch optimization. A follow-up could hold plasticity to the final inner step and match either elapsed time or forward/backward evaluations. That would constitute a separate CIFAR learning rule. A shared learning rate simplifies comparisons and may favor one method. Rate selection on a held-out validation set followed by a locked test evaluation would support a stronger claim.
+The sensitivity study varies both the time allowed for inference and the number of weight updates. BP controls at matching T help identify the value of repeated minibatch optimization. A follow-up could hold plasticity to the final inner step and match either elapsed time or forward/backward evaluations. That would constitute a separate CIFAR learning rule. The official output-head difference also prevents attributing the historical BP–PC gap solely to credit assignment. The independent profiles match the heads but change other aspects of the protocol. A shared learning rate simplifies comparisons and may favor one method. Rate selection on a held-out validation set followed by a locked test evaluation would support a stronger claim.
 
 The data-fraction study fixes epochs, so sample diversity and update count vary together. A complementary fixed-update design could isolate diversity. Synthetic noise and channel reversal test specific shifts and do not establish performance on natural corruptions. Three paired seeds describe variation in training, with limited precision for generalization across random initializations.
 
@@ -45,10 +53,26 @@ Values are means ± sample SD across completed seeds. Time is summed across trai
 
 | Profile | Images per class | Device | Rule | T | Seeds | Accuracy (%) | Training (s) | Peak (MiB) |
 |---|---:|---|---|---:|---:|---:|---:|---:|
+| adaptation | 200 | NVIDIA H200 | BP | 1 | 3 | 23.22 ± 2.57 | 0.34 ± 0.13 | 182.84 ± 0.00 |
+| adaptation | 200 | NVIDIA H200 | PC | 4 | 3 | 26.20 ± 1.90 | 0.77 ± 0.07 | 221.12 ± 0.00 |
+| baseline | 4999 | NVIDIA H200 | BP | 16 | 3 | 58.30 ± 1.48 | 10.45 ± 6.45 | 182.84 ± 0.00 |
+| baseline | 4999 | NVIDIA H200 | PC | 16 | 3 | 50.67 ± 0.44 | 10.60 ± 0.09 | 221.12 ± 0.00 |
 | cpu_pilot | 20 | CPU | BP | 1 | 3 | 14.20 ± 3.27 | 1.93 ± 0.58 | — |
 | cpu_pilot | 20 | CPU | PC | 1 | 3 | 9.73 ± 1.15 | 1.33 ± 0.78 | — |
 | cpu_pilot | 20 | CPU | PC | 4 | 3 | 23.47 ± 1.97 | 6.49 ± 0.32 | — |
 | cpu_pilot | 20 | CPU | PC | 16 | 3 | 28.13 ± 0.70 | 25.93 ± 2.55 | — |
+| fraction | 500 | NVIDIA H200 | BP | 1 | 3 | 30.31 ± 1.07 | 0.17 ± 0.14 | 182.84 ± 0.00 |
+| fraction | 500 | NVIDIA H200 | PC | 4 | 3 | 35.72 ± 1.62 | 0.29 ± 0.02 | 221.12 ± 0.00 |
+| fraction | 2500 | NVIDIA H200 | BP | 1 | 3 | 42.21 ± 1.11 | 0.43 ± 0.01 | 182.84 ± 0.00 |
+| fraction | 2500 | NVIDIA H200 | PC | 4 | 3 | 45.85 ± 0.86 | 1.46 ± 0.05 | 221.12 ± 0.00 |
+| fraction | 5000 | NVIDIA H200 | BP | 1 | 3 | 47.72 ± 0.63 | 0.84 ± 0.01 | 182.84 ± 0.00 |
+| fraction | 5000 | NVIDIA H200 | PC | 4 | 3 | 46.74 ± 0.15 | 2.88 ± 0.05 | 221.12 ± 0.00 |
+| sensitivity | 200 | NVIDIA H200 | BP | 1 | 3 | 34.67 ± 1.33 | 0.77 ± 1.06 | 182.84 ± 0.00 |
+| sensitivity | 200 | NVIDIA H200 | BP | 4 | 3 | 41.47 ± 0.60 | 0.38 ± 0.03 | 182.84 ± 0.00 |
+| sensitivity | 200 | NVIDIA H200 | BP | 16 | 3 | 43.67 ± 2.03 | 1.08 ± 0.01 | 182.84 ± 0.00 |
+| sensitivity | 200 | NVIDIA H200 | PC | 1 | 3 | 10.58 ± 0.64 | 0.26 ± 0.19 | 221.12 ± 0.00 |
+| sensitivity | 200 | NVIDIA H200 | PC | 4 | 3 | 38.62 ± 0.45 | 0.48 ± 0.00 | 221.12 ± 0.00 |
+| sensitivity | 200 | NVIDIA H200 | PC | 16 | 3 | 40.42 ± 1.90 | 1.78 ± 0.12 | 221.12 ± 0.00 |
 
 ### Paired effects
 
@@ -56,9 +80,43 @@ PC accuracy minus BP accuracy in percentage points. Each difference uses the sam
 
 | Profile | Images per class | PC T | BP T | Pairs | Difference (pp) |
 |---|---:|---:|---:|---:|---:|
+| adaptation | 200 | 4 | 1 | 3 | 2.98 ± 1.30 |
+| baseline | 4999 | 16 | 16 | 3 | -7.63 ± 1.85 |
 | cpu_pilot | 20 | 1 | 1 | 3 | -4.47 ± 4.20 |
 | cpu_pilot | 20 | 4 | 1 | 3 | 9.27 ± 4.01 |
 | cpu_pilot | 20 | 16 | 1 | 3 | 13.93 ± 3.19 |
+| fraction | 500 | 4 | 1 | 3 | 5.41 ± 0.55 |
+| fraction | 2500 | 4 | 1 | 3 | 3.64 ± 1.20 |
+| fraction | 5000 | 4 | 1 | 3 | -0.98 ± 0.59 |
+| sensitivity | 200 | 1 | 1 | 3 | -24.08 ± 1.96 |
+| sensitivity | 200 | 4 | 4 | 3 | -2.85 ± 0.26 |
+| sensitivity | 200 | 16 | 16 | 3 | -3.25 ± 1.74 |
+
+### Noise robustness
+
+Final sensitivity models on the same test images. Decreases relative to clean accuracy are paired within model.
+
+| Rule | T | Seeds | σ = 0.1 accuracy (%) | Drop (pp) | σ = 0.3 accuracy (%) | Drop (pp) |
+|---|---:|---:|---:|---:|---:|---:|
+| BP | 1 | 3 | 33.12 ± 2.58 | 1.55 ± 1.78 | 18.65 ± 4.19 | 16.02 ± 3.21 |
+| BP | 4 | 3 | 37.78 ± 1.10 | 3.68 ± 0.93 | 18.43 ± 3.15 | 23.03 ± 2.70 |
+| BP | 16 | 3 | 38.32 ± 1.73 | 5.35 ± 1.70 | 21.38 ± 1.48 | 22.28 ± 2.61 |
+| PC | 1 | 3 | 10.42 ± 0.58 | 0.17 ± 0.08 | 10.07 ± 0.20 | 0.52 ± 0.55 |
+| PC | 4 | 3 | 36.45 ± 1.64 | 2.17 ± 1.25 | 16.75 ± 1.73 | 21.87 ± 1.46 |
+| PC | 16 | 3 | 36.52 ± 1.36 | 3.90 ± 0.57 | 19.22 ± 0.46 | 21.20 ± 1.79 |
+
+### Adaptation
+
+The switch follows epoch 3. Gain compares swapped-domain accuracy in epoch 6 with its pre-switch value. Retention is clean accuracy at epoch 6 minus clean accuracy at epoch 3.
+
+| Rule | Seeds | Pre-switch swapped (%) | Final swapped (%) | Gain (pp) | Retention (pp) |
+|---|---:|---:|---:|---:|---:|
+| BP | 3 | 15.70 ± 3.06 | 34.03 ± 1.79 | 18.33 ± 1.71 | -7.75 ± 5.03 |
+| PC | 3 | 19.25 ± 1.43 | 37.97 ± 1.33 | 18.72 ± 1.89 | -11.30 ± 1.52 |
 
 [Individual trials](results/trials.csv) · [Condition summaries](results/summary.csv)
+ · [Adaptation figure](results/adaptation.png)
+ · [Baseline figure](results/baseline.png)
  · [Cpu_pilot figure](results/cpu_pilot.png)
+ · [Fraction figure](results/fraction.png)
+ · [Sensitivity figure](results/sensitivity.png)

@@ -1,0 +1,62 @@
+{
+  "config": {
+    "stage": "sensitivity",
+    "rule": "bp",
+    "steps": 16,
+    "seed": 1482555873,
+    "per_class": 200,
+    "epochs": 4,
+    "test_per_class": 200,
+    "paper": false,
+    "shift_after": null,
+    "batch": 200,
+    "lr": 0.0001,
+    "decay": 0.01
+  },
+  "device": "NVIDIA H200",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "python": "3.12.16",
+  "host": "arc-hpc-comp244.create.kcl.ac.uk",
+  "job": "39001559",
+  "history": [
+    {
+      "epoch": 1,
+      "train_s": 0.2755627309670672,
+      "examples": 2000,
+      "updates": 160,
+      "peak_mib": 182.83837890625,
+      "test_examples": 2000,
+      "clean": 0.396
+    },
+    {
+      "epoch": 2,
+      "train_s": 0.27249943499919027,
+      "examples": 2000,
+      "updates": 160,
+      "peak_mib": 182.83837890625,
+      "test_examples": 2000,
+      "clean": 0.416
+    },
+    {
+      "epoch": 3,
+      "train_s": 0.27071705204434693,
+      "examples": 2000,
+      "updates": 160,
+      "peak_mib": 182.83837890625,
+      "test_examples": 2000,
+      "clean": 0.4305
+    },
+    {
+      "epoch": 4,
+      "train_s": 0.26991755596827716,
+      "examples": 2000,
+      "updates": 160,
+      "peak_mib": 182.83837890625,
+      "test_examples": 2000,
+      "clean": 0.443,
+      "noise_0.1": 0.371,
+      "noise_0.3": 0.197
+    }
+  ]
+}
