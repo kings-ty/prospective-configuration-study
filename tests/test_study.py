@@ -9,8 +9,8 @@ import torch
 
 from pcstudy.data import balanced, pixels
 from pcstudy.learning import ConvNet, train_batch
-from pcstudy.run import cases, run
-from pcstudy.toy import trajectory
+from pcstudy.experiments.run import cases, run
+from pcstudy.experiments.toy import trajectory
 
 
 class StudyTests(unittest.TestCase):

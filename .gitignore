@@ -1,7 +1,28 @@
-__pycache__/
+# Local environments, datasets and model state
+.venv/
+venv/
 .plotenv
-data
-logs/
+/data
+/checkpoints
+/vendor/
+/logs/
 *.pt
+*.pth
+*.ckpt
+*.npy
+*.tar.gz
+
+# Development and run products
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
 *.lock
-checkpoints
+*.tmp
+*.log
+.env
+.env.*
+.DS_Store
+/STUDY_TABLES.md
+/MECHANISM_TABLES.md
+/rerun/

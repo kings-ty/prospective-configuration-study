@@ -1,0 +1,5 @@
+* text=auto
+*.csv text eol=lf
+reference/*.csv -text
+*.png binary
+*.gz binary

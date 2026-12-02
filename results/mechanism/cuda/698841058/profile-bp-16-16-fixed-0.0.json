@@ -2,7 +2,6 @@
   "batches": 160,
   "batch_s": 0.025101178962358972,
   "peak_mib": 182.837890625,
-  "gpu_uuid": "GPU-d447a550-d687-72fc-2c61-50b3c0fd4919",
   "utilization": [
     91,
     98,
@@ -24,7 +23,6 @@
     98,
     98
   ],
-  "smi_error": "",
   "section_ms": {
     "forward_energy": 4.983480002731085,
     "differentiate": 16.951171949505806,

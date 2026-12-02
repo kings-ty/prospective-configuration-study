@@ -17,8 +17,6 @@
   "torch": "2.5.1+cu121",
   "cuda": "12.1",
   "python": "3.12.16",
-  "host": "arc-hpc-comp244.create.kcl.ac.uk",
-  "job": "39007658",
   "history": [
     {
       "epoch": 1,

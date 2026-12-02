@@ -4,6 +4,7 @@ from torch.nn.functional import one_hot
 
 
 class ConvNet(nn.Module):
+    """Figure 4i CNN with three ReLU hidden stages and a selectable output head."""
     def __init__(self, output_relu=False):
         super().__init__()
         self.blocks = nn.ModuleList([
@@ -21,6 +22,13 @@ class ConvNet(nn.Module):
         return scores.relu() if self.output_relu else scores
 
     def energy(self, x, target, states):
+        """Sum half squared hidden prediction errors and one-hot output error.
+
+        Each state is a minibatch of hidden preactivations. On the first call,
+        initialize states to detached feedforward predictions. On later calls,
+        reuse those independent gradient leaves at their current activity values.
+        No averaging over examples, spatial positions or channels is applied.
+        """
         penalty = x.new_zeros(())
         init = not states
         for i, block in enumerate(self.blocks):
@@ -36,6 +44,14 @@ class ConvNet(nn.Module):
 
 
 def train_batch(model, optimizer, images, labels, rule, steps):
+    """Apply the published repeated-minibatch update and return its last loss.
+
+    BP differentiates the free prediction loss end to end. PC differentiates
+    joint energy at the current states and weights. Both the activity move and
+    the optimizer step use derivatives from that same evaluation. A failure
+    to decrease energy halves the rate for the next activity move. Every
+    iteration performs one weight update, including the first.
+    """
     states = []
     target = one_hot(labels, 10).to(images.dtype)
     eta, previous = .5, None

@@ -1,5 +1,5 @@
 import unittest
-from pcstudy.reporting import measurements
+from pcstudy.analysis.reporting import measurements
 
 
 class PairingTest(unittest.TestCase):

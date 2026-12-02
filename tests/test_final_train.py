@@ -3,8 +3,8 @@ from pathlib import Path
 import tempfile
 import unittest
 import torch
-from pcstudy.final_train import full_run
-from pcstudy.run import cases
+from pcstudy.experiments.final_train import full_run
+from pcstudy.experiments.run import cases
 from pcstudy.schedules import Schedule
 
 

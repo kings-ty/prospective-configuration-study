@@ -61,6 +61,5 @@
   },
   "seed": 2283198659,
   "torch": "2.5.1+cu121",
-  "device": "NVIDIA H200",
-  "job": "39011957"
+  "device": "NVIDIA H200"
 }

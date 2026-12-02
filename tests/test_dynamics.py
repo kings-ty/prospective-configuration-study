@@ -1,8 +1,8 @@
 import torch
 import unittest
-from pcstudy.head_dynamics import replay
+from pcstudy.experiments.head_dynamics import replay
 from pcstudy.learning import ConvNet,train_batch
-from pcstudy.run import cases,shuffled,evaluate
+from pcstudy.experiments.run import cases,shuffled,evaluate
 from pcstudy.data import balanced,pixels
 
 

@@ -41,6 +41,7 @@ class CudaTimes:
 
 
 def target_alignment(before, after, target):
+    """Return defined per-example free-output cosines and their validity mask."""
     residual, change = target-before, after-before
     denominator = residual.norm(dim=1)*change.norm(dim=1)
     valid = denominator > 0
@@ -48,6 +49,11 @@ def target_alignment(before, after, target):
 
 
 def batch(model, opt, x, labels, rule, schedule, timer=None, inspect=False):
+    """Relax activities within each window, then take one parameter step.
+
+    Adaptive checks start at the second activity evaluation of a window.
+    Return the last energy, executed gradient evaluations and optional norms.
+    """
     from contextlib import nullcontext
     section = timer.section if timer else lambda _: nullcontext()
     target = one_hot(labels,10).to(x.dtype)

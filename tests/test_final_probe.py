@@ -1,7 +1,7 @@
 import unittest
 import torch
 from pcstudy.final_probe import gated,geometry,inspect_batch
-from pcstudy.probes import make
+from pcstudy.experiments.probes import make
 from pcstudy.learning import train_batch
 
 

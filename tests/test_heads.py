@@ -1,7 +1,7 @@
 import unittest
 import torch
 from pcstudy.learning import ConvNet
-from pcstudy.run import cases
+from pcstudy.experiments.run import cases
 
 
 class Heads(unittest.TestCase):

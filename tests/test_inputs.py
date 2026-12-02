@@ -5,7 +5,7 @@ import unittest
 import torch
 
 from pcstudy.data import prepare
-from pcstudy.run import cases, shuffled
+from pcstudy.experiments.run import cases, shuffled
 
 
 class InputsTest(unittest.TestCase):

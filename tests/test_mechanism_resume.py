@@ -6,8 +6,8 @@ import unittest
 from unittest.mock import patch
 
 import torch
-from pcstudy.run import run,cases
-from pcstudy.probes import experiment
+from pcstudy.experiments.run import run,cases
+from pcstudy.experiments.probes import experiment
 from pcstudy.schedules import Schedule
 
 
