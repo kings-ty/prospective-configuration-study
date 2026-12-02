@@ -1,0 +1,42 @@
+{
+  "config": {
+    "stage": "cpu_pilot",
+    "rule": "pc",
+    "steps": 16,
+    "seed": 698841058,
+    "per_class": 20,
+    "epochs": 2,
+    "test_per_class": 50,
+    "paper": false,
+    "shift_after": null,
+    "batch": 20,
+    "lr": 0.0001,
+    "decay": 0.01
+  },
+  "device": "CPU",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "python": "3.12.15",
+  "host": "arc-hpc-vm001.create.kcl.ac.uk",
+  "job": "39001590",
+  "history": [
+    {
+      "epoch": 1,
+      "train_s": 13.421245706034824,
+      "examples": 200,
+      "updates": 160,
+      "peak_mib": null,
+      "test_examples": 500,
+      "clean": 0.26
+    },
+    {
+      "epoch": 2,
+      "train_s": 11.07134561915882,
+      "examples": 200,
+      "updates": 160,
+      "peak_mib": null,
+      "test_examples": 500,
+      "clean": 0.288
+    }
+  ]
+}

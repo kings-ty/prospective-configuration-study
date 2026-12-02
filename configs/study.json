@@ -1,0 +1,132 @@
+{
+  "seeds": [
+    1482555873,
+    698841058,
+    2283198659
+  ],
+  "learning_rate": 0.0001,
+  "batch": 200,
+  "weight_decay": 0.01,
+  "baseline": {
+    "epochs": 1,
+    "per_class": 4999,
+    "test_per_class": 999,
+    "rules": [
+      [
+        "bp",
+        16
+      ],
+      [
+        "pc",
+        16
+      ]
+    ],
+    "paper": true
+  },
+  "published_horizon": {
+    "epochs": 80,
+    "per_class": 4999,
+    "test_per_class": 999,
+    "rules": [
+      [
+        "bp",
+        16
+      ],
+      [
+        "pc",
+        16
+      ]
+    ],
+    "paper": true
+  },
+  "sensitivity": {
+    "epochs": 4,
+    "per_class": 200,
+    "test_per_class": 200,
+    "rules": [
+      [
+        "bp",
+        1
+      ],
+      [
+        "bp",
+        4
+      ],
+      [
+        "bp",
+        16
+      ],
+      [
+        "pc",
+        1
+      ],
+      [
+        "pc",
+        4
+      ],
+      [
+        "pc",
+        16
+      ]
+    ]
+  },
+  "fraction": {
+    "epochs": 1,
+    "per_class_grid": [
+      500,
+      2500,
+      5000
+    ],
+    "test_per_class": 1000,
+    "rules": [
+      [
+        "bp",
+        1
+      ],
+      [
+        "pc",
+        4
+      ]
+    ]
+  },
+  "adaptation": {
+    "epochs": 6,
+    "shift_after": 3,
+    "per_class": 200,
+    "test_per_class": 200,
+    "rules": [
+      [
+        "bp",
+        1
+      ],
+      [
+        "pc",
+        4
+      ]
+    ]
+  },
+  "cpu_pilot": {
+    "epochs": 2,
+    "per_class": 20,
+    "test_per_class": 50,
+    "batch": 20,
+    "rules": [
+      [
+        "bp",
+        1
+      ],
+      [
+        "pc",
+        1
+      ],
+      [
+        "pc",
+        4
+      ],
+      [
+        "pc",
+        16
+      ]
+    ]
+  }
+}
