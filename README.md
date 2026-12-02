@@ -115,4 +115,3 @@ PYTHONPATH=".:$UPSTREAM:$PYTHONPATH" python -m pcstudy.figure3_control
 
 The raw reconstruction directory is on project scratch. A portable [archive of the diagnostic JSONs](results/final_summary/diagnostic-json.tar.gz) is included. On another machine, extract it with `tar -xzf results/final_summary/diagnostic-json.tar.gz -C results` in a checkout with no existing `results/final_diagnostics` path. Tables and figures can then be regenerated without training.
 # prospective-configuration-study
-# prospective-configuration-study
