@@ -114,3 +114,5 @@ PYTHONPATH=".:$UPSTREAM:$PYTHONPATH" python -m pcstudy.figure3_control
 [Training](pcstudy/final_train.py) saves model, Adam moments and history atomically at epoch boundaries. [Trajectory reconstruction](pcstudy/final_diagnostics.py) uses independent directories, reuses archived endpoints and saves progress every five epochs. Both honor the 40-minute allocation. [Counterfactual probes](pcstudy/final_probe.py) compute free-output movement around weight updates and save internal PC activities and local errors. [Endpoint probes](pcstudy/final_endpoints.py) compare terminal models with fresh Adam. The report distinguishes these interventions from observations made during training.
 
 The raw reconstruction directory is on project scratch. A portable [archive of the diagnostic JSONs](results/final_summary/diagnostic-json.tar.gz) is included. On another machine, extract it with `tar -xzf results/final_summary/diagnostic-json.tar.gz -C results` in a checkout with no existing `results/final_diagnostics` path. Tables and figures can then be regenerated without training.
+# prospective-configuration-study
+# prospective-configuration-study
