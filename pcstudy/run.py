@@ -15,10 +15,13 @@ from .learning import ConvNet, train_batch
 def cases(stage, path="configs/study.json"):
     spec = json.loads(Path(path).read_text())
     settings = spec[stage]
+    if "extends" in settings:
+        settings = {**spec[settings["extends"]], **settings}
     return [dict(stage=stage, rule=rule, steps=steps, seed=seed, per_class=count,
                  epochs=settings["epochs"], test_per_class=settings["test_per_class"],
                  paper=settings.get("paper", False), shift_after=settings.get("shift_after"),
-                 batch=settings.get("batch", spec["batch"]), lr=spec["learning_rate"], decay=spec["weight_decay"])
+                 batch=settings.get("batch", spec["batch"]), lr=spec["learning_rate"], decay=spec["weight_decay"],
+                 **({"head": settings["heads"][rule]} if "heads" in settings else {}))
             for seed in spec["seeds"] for count in settings.get("per_class_grid", [settings.get("per_class")])
             for rule, steps in settings["rules"]]
 
@@ -70,7 +73,8 @@ def train(c, data, device, folder, stop_after, checkpoint_dir):
         return existing
     seed = c["seed"]
     torch.manual_seed(seed)
-    model = ConvNet(c["paper"] and c["rule"] == "bp").to(device)
+    head = c.get("head", "relu" if c["paper"] and c["rule"] == "bp" else "linear")
+    model = ConvNet(head == "relu").to(device)
     opt = torch.optim.Adam(model.parameters(), lr=c["lr"], weight_decay=c["decay"])
     tr, te = data
     train_idx = balanced(tr[1], c["per_class"], seed)
@@ -114,16 +118,26 @@ def train(c, data, device, folder, stop_after, checkpoint_dir):
         history.append(row)
         interval = 5 if c["stage"] == "published_horizon" else 1
         if (epoch + 1) % interval == 0 or stop_after == epoch + 1:
+            checkpoint_start = time.perf_counter()
             temp = ckpt.with_suffix(".tmp")
             torch.save(dict(config=c, machine=machine, model=model.state_dict(), optimizer=opt.state_dict(),
                             history=history), temp)
             temp.replace(ckpt)
+            if c["stage"] == "head_swap":
+                row["checkpoint_s"] = time.perf_counter() - checkpoint_start
         print(json.dumps(row), flush=True)
+        if c["stage"] == "head_swap" and epoch + 1 < c["epochs"]:
+            if time.time() >= float(os.getenv("PC_SAVE_DEADLINE", "inf")):
+                raise SystemExit(75)
         if stop_after == epoch+1 and epoch+1 < c["epochs"]:
             return
     result = dict(config=c, device=machine, torch=str(torch.__version__), cuda=torch.version.cuda,
                   python=platform.python_version(), host=platform.node(), job=os.getenv("SLURM_JOB_ID"),
                   history=history)
+    if c["stage"] == "head_swap":
+        temp = checkpoint_dir / "weights.tmp"
+        torch.save(model.state_dict(), temp)
+        temp.replace(checkpoint_dir / "weights.pt")
     save_json(final, result)
     ckpt.unlink(missing_ok=True)
     return result

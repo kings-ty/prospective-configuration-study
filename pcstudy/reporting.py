@@ -48,6 +48,7 @@ def measurements(data, histories):
                 cells += [interval([r[name] for r in trials],100),
                           interval([r["accuracy"]-r[name] for r in trials],100)]
             lines.append(f"| {rule.upper()} | {t} | {len(trials)} | " + " | ".join(cells) + " |")
+        lines += ["", "[Noise-response curves with between-seed SD](results/noise.png)"]
     if histories:
         lines += ["", "### Adaptation", "",
                   "The switch follows epoch 3. Gain compares swapped-domain accuracy in epoch 6 with its pre-switch value. "

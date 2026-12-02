@@ -112,6 +112,22 @@ def summarize():
             ax.set_title(title,fontsize=10)
         fig.savefig(ROOT/f"{stage}.png",dpi=160)
         plt.close(fig)
+    noisy = [(k,rs) for k,rs in sorted(groups.items()) if rs[0]["noise_0.1"] is not None]
+    if noisy:
+        fig, axes = plt.subplots(1, 2, figsize=(9, 4), sharey=True, layout="constrained")
+        for ax, rule in zip(axes, ("bp", "pc")):
+            for key, trials in noisy:
+                if key[2] != rule:
+                    continue
+                metrics = ["accuracy", "noise_0.1", "noise_0.3"]
+                means = [mean(r[m] for r in trials)*100 for m in metrics]
+                deviations = [stdev(r[m] for r in trials)*100 if len(trials)>1 else 0 for m in metrics]
+                ax.errorbar([0,.1,.3], means, yerr=deviations, marker="o", capsize=3, label=f"T = {key[3]}")
+            ax.set(xlabel="Gaussian noise SD (pixel scale)", title=rule.upper(), xticks=[0,.1,.3])
+            ax.legend()
+        axes[0].set_ylabel("Test accuracy (%)")
+        fig.savefig(ROOT/"noise.png",dpi=160)
+        plt.close(fig)
     if histories:
         fig, ax = plt.subplots(layout="constrained")
         for rule, runs in sorted(histories.items()):

@@ -1,0 +1,66 @@
+{
+  "config": {
+    "epochs": 4,
+    "train_per_class": 200,
+    "validation_per_class": 100,
+    "test_per_class": 200,
+    "batch": 200,
+    "lr": 0.0001,
+    "decay": 0.01,
+    "tuning_seed": 1975,
+    "seeds": [
+      1482555873,
+      698841058,
+      2283198659
+    ],
+    "tolerances": [
+      0.001,
+      0.01
+    ],
+    "validation_margin": 0.01,
+    "schedules": [
+      [
+        "bp",
+        1,
+        1
+      ],
+      [
+        "bp",
+        16,
+        16
+      ],
+      [
+        "pc",
+        16,
+        16
+      ],
+      [
+        "pc",
+        4,
+        4
+      ],
+      [
+        "pc",
+        16,
+        4
+      ],
+      [
+        "pc",
+        4,
+        1
+      ],
+      [
+        "pc",
+        16,
+        1
+      ]
+    ],
+    "adaptive_steps": 16,
+    "adaptive_weight_updates": 4,
+    "head": "linear"
+  },
+  "seed": 2283198659,
+  "torch": "2.5.1+cu121",
+  "device": "NVIDIA H200",
+  "job": "39011957"
+}

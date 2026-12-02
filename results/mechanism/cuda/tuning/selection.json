@@ -1,0 +1,20 @@
+{
+  "energy": {
+    "schedule": {
+      "steps": 16,
+      "weights": 4,
+      "criterion": "energy",
+      "tolerance": 0.01
+    },
+    "met_margin": true
+  },
+  "activity": {
+    "schedule": {
+      "steps": 16,
+      "weights": 4,
+      "criterion": "activity",
+      "tolerance": 0.001
+    },
+    "met_margin": true
+  }
+}

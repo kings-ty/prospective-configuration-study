@@ -128,5 +128,12 @@
         16
       ]
     ]
+  },
+  "head_swap": {
+    "extends": "published_horizon",
+    "heads": {
+      "bp": "linear",
+      "pc": "relu"
+    }
   }
 }

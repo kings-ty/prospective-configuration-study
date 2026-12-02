@@ -1,5 +1,9 @@
 # Prospective configuration and backpropagation
 
+[Final investigation](FINAL_REPORT.md) covers output gating, target alignment and full-horizon efficiency.
+
+The follow-up [mechanism and computation report](MECHANISM_REPORT.md) contains the full three-seed reproduction, crossed output heads, component profiles, controlled update schedules and target alignment.
+
 ## Questions and endpoints
 
 Does inferring hidden activity before the weight update reduce the number of weight updates required to approach a target? Does that benefit survive accounting for training time, memory and repeated optimizer steps? We expected the two-weight circuit to approach its optimum with fewer weight updates under the published PC schedule. For CIFAR-10 we expected very short PC relaxation to restrict credit assignment to the early layers, and longer relaxation to cost more time. The direction of effects on noise robustness and adaptation was left open.
@@ -34,7 +38,7 @@ With 200 balanced training images and two epochs, PC accuracy increased from 9.7
 
 ## What the independent GPU experiments showed
 
-All four short profiles finished on the same H200 across the same three seeds. With 2,000 training examples, increasing PC from 4 to 16 inner steps raised mean final accuracy from 38.62% to 40.42%, while mean training time increased from 0.48 s to 1.78 s. Repeated-update BP attained 41.47% and 43.67% at the same respective update counts. At T = 16, PC used 221.12 MiB of peak allocated GPU memory versus 182.84 MiB for BP. Some first trials include CUDA initialization overhead, particularly BP T = 1. Small differences in wall time should be interpreted in light of that variability.
+All four short profiles finished on the same H200 across the same three seeds. With 2,000 training examples, increasing PC from 4 to 16 inner steps raised mean final accuracy from 38.62% to 40.42%, while mean training time increased from 0.48 s to 1.78 s. Repeated-update BP attained 41.47% and 43.67% at the same respective update counts. At T = 16, PC used 221.12 MiB of peak allocated GPU memory versus 182.84 MiB for BP. At T = 1, CIFAR PC can train its output layer, but all hidden prediction errors are initially zero, so the first three weight blocks receive only Adam weight decay on that step. Some first trials include CUDA initialization overhead, particularly BP T = 1. Small differences in wall time should be interpreted in light of that variability.
 
 After one epoch, four-step PC led conventional BP by 5.41 percentage points with 10% of CIFAR-10 and by 3.64 points with 50%. At 100% it trailed by 0.98 points. PC received four optimizer updates per batch in these comparisons. With strong Gaussian noise (σ = 0.3), the 16-step models reached 19.22% for PC and 21.38% for BP. Accuracy drops from clean inputs were similar (21.20 and 22.28 points). The near-chance one-step PC model had little accuracy left to lose.
 
@@ -47,6 +51,23 @@ The sensitivity study varies both the time allowed for inference and the number 
 The data-fraction study fixes epochs, so sample diversity and update count vary together. A complementary fixed-update design could isolate diversity. Synthetic noise and channel reversal test specific shifts and do not establish performance on natural corruptions. Three paired seeds describe variation in training, with limited precision for generalization across random initializations.
 
 <!-- generated CIFAR results -->
+## Full-horizon Figure 4i comparison
+
+Each row uses the minimum test error across all 80 epochs, at learning rate 0.0001. The difference is the reproduced error minus the authors’ value for that rule and seed.
+
+| Rule | Seed | Best epoch | Reproduced error (%) | Authors’ error (%) | Difference (pp) |
+|---|---:|---:|---:|---:|---:|
+| BP | 1482555873 | 7 | 30.74 | 31.27 | -0.52 |
+| PC | 1482555873 | 64 | 28.48 | 28.98 | -0.50 |
+| BP | 2283198659 | 7 | 30.63 | 31.60 | -0.97 |
+| PC | 2283198659 | 71 | 28.29 | 29.13 | -0.85 |
+| BP | 698841058 | 16 | 31.08 | 30.69 | +0.39 |
+| PC | 698841058 | 55 | 28.26 | 28.05 | +0.20 |
+
+Across 3 matched seeds the mean BP-minus-PC minimum-error difference was +2.48 percentage points here and +2.47 in the published source data. A positive difference favors PC.
+
+[Per-seed source comparison](results/reproduction.csv) · [80-epoch learning curves](results/reproduction-curve.png)
+
 ## Measured CIFAR-10 results
 
 Values are means ± sample SD across completed seeds. Time is summed across training epochs. The memory column is the largest training allocation per trial, averaged across seeds.
@@ -67,6 +88,8 @@ Values are means ± sample SD across completed seeds. Time is summed across trai
 | fraction | 2500 | NVIDIA H200 | PC | 4 | 3 | 45.85 ± 0.86 | 1.46 ± 0.05 | 221.12 ± 0.00 |
 | fraction | 5000 | NVIDIA H200 | BP | 1 | 3 | 47.72 ± 0.63 | 0.84 ± 0.01 | 182.84 ± 0.00 |
 | fraction | 5000 | NVIDIA H200 | PC | 4 | 3 | 46.74 ± 0.15 | 2.88 ± 0.05 | 221.12 ± 0.00 |
+| published_horizon | 4999 | NVIDIA H200 | BP | 16 | 3 | 66.27 ± 0.20 | 551.75 ± 3.00 | 182.84 ± 0.00 |
+| published_horizon | 4999 | NVIDIA H200 | PC | 16 | 3 | 70.52 ± 0.82 | 853.77 ± 19.35 | 226.56 ± 9.42 |
 | sensitivity | 200 | NVIDIA H200 | BP | 1 | 3 | 34.67 ± 1.33 | 0.77 ± 1.06 | 182.84 ± 0.00 |
 | sensitivity | 200 | NVIDIA H200 | BP | 4 | 3 | 41.47 ± 0.60 | 0.38 ± 0.03 | 182.84 ± 0.00 |
 | sensitivity | 200 | NVIDIA H200 | BP | 16 | 3 | 43.67 ± 2.03 | 1.08 ± 0.01 | 182.84 ± 0.00 |
@@ -88,6 +111,7 @@ PC accuracy minus BP accuracy in percentage points. Each difference uses the sam
 | fraction | 500 | 4 | 1 | 3 | 5.41 ± 0.55 |
 | fraction | 2500 | 4 | 1 | 3 | 3.64 ± 1.20 |
 | fraction | 5000 | 4 | 1 | 3 | -0.98 ± 0.59 |
+| published_horizon | 4999 | 16 | 16 | 3 | 4.25 ± 1.02 |
 | sensitivity | 200 | 1 | 1 | 3 | -24.08 ± 1.96 |
 | sensitivity | 200 | 4 | 4 | 3 | -2.85 ± 0.26 |
 | sensitivity | 200 | 16 | 16 | 3 | -3.25 ± 1.74 |
@@ -105,6 +129,8 @@ Final sensitivity models on the same test images. Decreases relative to clean ac
 | PC | 4 | 3 | 36.45 ± 1.64 | 2.17 ± 1.25 | 16.75 ± 1.73 | 21.87 ± 1.46 |
 | PC | 16 | 3 | 36.52 ± 1.36 | 3.90 ± 0.57 | 19.22 ± 0.46 | 21.20 ± 1.79 |
 
+[Noise-response curves with between-seed SD](results/noise.png)
+
 ### Adaptation
 
 The switch follows epoch 3. Gain compares swapped-domain accuracy in epoch 6 with its pre-switch value. Retention is clean accuracy at epoch 6 minus clean accuracy at epoch 3.
@@ -119,4 +145,5 @@ The switch follows epoch 3. Gain compares swapped-domain accuracy in epoch 6 wit
  · [Baseline figure](results/baseline.png)
  · [Cpu_pilot figure](results/cpu_pilot.png)
  · [Fraction figure](results/fraction.png)
+ · [Published_horizon figure](results/published_horizon.png)
  · [Sensitivity figure](results/sensitivity.png)

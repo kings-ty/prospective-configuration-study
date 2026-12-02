@@ -29,7 +29,10 @@ class ConvNet(nn.Module):
                 states.append(prediction.detach().clone().requires_grad_())
             penalty = penalty + (states[i] - prediction).square().sum()
             x = states[i].relu()
-        return (penalty + (self.head(x) - target).square().sum()) / 2
+        scores = self.head(x)
+        if self.output_relu:
+            scores = scores.relu()
+        return (penalty + (scores - target).square().sum()) / 2
 
 
 def train_batch(model, optimizer, images, labels, rule, steps):

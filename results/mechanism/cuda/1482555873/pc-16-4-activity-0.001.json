@@ -1,0 +1,57 @@
+{
+  "seed": 1482555873,
+  "rule": "pc",
+  "schedule": {
+    "steps": 16,
+    "weights": 4,
+    "criterion": "activity",
+    "tolerance": 0.001
+  },
+  "history": [
+    {
+      "validation": 0.306,
+      "seconds": 0.314968777121976,
+      "executed_steps": 128,
+      "weight_updates": 40,
+      "batches": 10,
+      "alignment": {
+        "mean": 0.36323845386505127,
+        "n": 200
+      }
+    },
+    {
+      "validation": 0.347,
+      "seconds": 0.3117150099715218,
+      "executed_steps": 127,
+      "weight_updates": 40,
+      "batches": 10,
+      "alignment": {
+        "mean": 0.1661900281906128,
+        "n": 200
+      }
+    },
+    {
+      "validation": 0.39,
+      "seconds": 0.2903775458689779,
+      "executed_steps": 119,
+      "weight_updates": 40,
+      "batches": 10,
+      "alignment": {
+        "mean": 0.15598991513252258,
+        "n": 200
+      }
+    },
+    {
+      "validation": 0.385,
+      "seconds": 0.28031949780415744,
+      "executed_steps": 114,
+      "weight_updates": 40,
+      "batches": 10,
+      "alignment": {
+        "mean": 0.17857497930526733,
+        "n": 200
+      }
+    }
+  ],
+  "test": 0.3765
+}

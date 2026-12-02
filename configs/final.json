@@ -1,0 +1,8 @@
+{
+  "seeds": [1482555873,698841058,2283198659],
+  "schedules": {"fixed4":[4,4,"fixed",0.0], "energy4":[16,4,"energy",0.01]},
+  "diagnostic_seed":1482555873,
+  "diagnostic_epochs":[0,40,80],
+  "thresholds":[0.50,0.60,0.65,0.68,0.70],
+  "near_zero":0.000001
+}
