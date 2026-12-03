@@ -12,7 +12,7 @@ A PyTorch reproduction of Song et al.’s comparison of **backpropagation (BP)**
 
 The original comparison paired BP/ReLU with PC/linear. PC led by **2.48 ± 0.30 percentage points**, close to the published 2.47 ± 0.18 (mean ± SD, three paired seeds). With a shared ReLU head, BP led by 0.42 points. With a shared linear head, PC led by 2.70. [Per-seed results](results/head_ablation.csv)
 
-BP sends the loss gradient directly to hidden weights. PC first adjusts hidden activities; their local prediction errors drive weight changes. Restoring blocked correct-class gradients at initialization altered BP’s hidden weight gradients immediately. In PC, the last hidden activity changed first. The intervention explains the signal path, but its long-term contribution remains open. [Gradient intervention](results/final_summary/gating.png)
+BP propagates the output loss gradient backwards through the network. PC first adjusts hidden activities; their local prediction errors drive weight changes. Restoring blocked correct-class gradients at initialization altered BP’s hidden weight gradients immediately. In PC, the last hidden activity changed first. The intervention explains the signal path, but its long-term contribution remains open. [Gradient intervention](results/final_summary/gating.png)
 
 ## When does a prediction move toward its target?
 
