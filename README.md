@@ -10,24 +10,9 @@ A PyTorch reproduction of Song et al.’s comparison of **backpropagation (BP)**
 
 ## How one minibatch updates the network
 
-```mermaid
-flowchart TB
-    subgraph BP["Backpropagation (BP)"]
-        B1["Forward pass"] --> B2["Output loss"]
-        B2 --> B3["Backpropagate weight gradients"]
-        B3 --> B4["Update weights with Adam"]
-        B4 -->|"Next step"| B1
-    end
-    subgraph PC["Prospective configuration (PC)"]
-        P1["Forward pass"] --> P2["Initialize hidden states once"]
-        P2 --> P3["Energy from output and hidden prediction errors"]
-        P3 --> P4["Compute state and weight gradients together"]
-        P4 --> P5["Step states by gradient descent<br/>and weights by Adam"]
-        P5 -->|"Next step: keep hidden states"| P3
-    end
-```
+![BP recomputes the forward pass and backpropagates on each step. PC initializes hidden states once, then updates states and weights from the same energy gradients.](docs/figures/minibatch-updates.svg)
 
-In the Figure 4i reproduction, both loops take **16 Adam steps on the same minibatch**. BP recomputes hidden activations on every forward pass. PC carries its hidden states into the next step and initializes fresh ones for the next minibatch. [Training loop and energy function](pcstudy/learning.py)
+The networks are drawn schematically. In the Figure 4i reproduction, both loops take **16 Adam steps on the same minibatch**. BP recomputes hidden activations on every forward pass. PC carries its hidden states into the next step and initializes fresh ones for the next minibatch. [Training loop and energy function](pcstudy/learning.py)
 
 ## What explains the accuracy gap?
 
