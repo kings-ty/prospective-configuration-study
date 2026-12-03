@@ -8,6 +8,27 @@ A PyTorch reproduction of Song et al.’s comparison of **backpropagation (BP)**
 
 *Left: thin lines show the three paired seeds; bold lines show their means. Right: each point averages the accuracy and elapsed training time at the same epoch. All four time curves use a linear output head.*
 
+## How one minibatch updates the network
+
+```mermaid
+flowchart TB
+    subgraph BP["Backpropagation (BP)"]
+        B1["Forward pass"] --> B2["Output loss"]
+        B2 --> B3["Backpropagate weight gradients"]
+        B3 --> B4["Update weights with Adam"]
+        B4 -->|"Next step"| B1
+    end
+    subgraph PC["Prospective configuration (PC)"]
+        P1["Forward pass"] --> P2["Initialize hidden states once"]
+        P2 --> P3["Energy from output and hidden prediction errors"]
+        P3 --> P4["Compute state and weight gradients together"]
+        P4 --> P5["Step states by gradient descent<br/>and weights by Adam"]
+        P5 -->|"Next step: keep hidden states"| P3
+    end
+```
+
+In the Figure 4i reproduction, both loops take **16 Adam steps on the same minibatch**. BP recomputes hidden activations on every forward pass. PC carries its hidden states into the next step and initializes fresh ones for the next minibatch. [Training loop and energy function](pcstudy/learning.py)
+
 ## What explains the accuracy gap?
 
 The original comparison paired BP/ReLU with PC/linear. PC led by **2.48 ± 0.30 percentage points**, close to the published 2.47 ± 0.18 (mean ± SD, three paired seeds). With a shared ReLU head, BP led by 0.42 points. With a shared linear head, PC led by 2.70. [Per-seed results](results/head_ablation.csv)
